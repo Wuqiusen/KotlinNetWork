@@ -1,0 +1,6 @@
+# AGP 8 需要 JDK 17（JitPack 默认是 JDK 8）
+jdk:
+  - openjdk17
+# 只构建并发布 network 模块，跳过 sample（Compose + R8 构建慢，也不需要发布）
+install:
+  - ./gradlew :network:publishReleasePublicationToMavenLocal --no-daemon --stacktrace
